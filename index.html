@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>兔子快跑</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{height:100vh;overflow:hidden;font-family:sans-serif;
+  background:linear-gradient(#dff1ff,#eefbe3);position:relative}
+h1{position:absolute;top:10%;width:100%;text-align:center;
+  font-size:26px;letter-spacing:4px;color:#3b5a40}
+.ground{position:absolute;bottom:0;width:100%;height:70px;
+  background:linear-gradient(#a9dd85,#7cbf5c)}
+.rabbit{position:absolute;bottom:60px;width:150px;
+  animation:dash 6s linear infinite}
+@keyframes dash{from{left:-160px}to{left:100%}}
+.bob{animation:bob .4s ease-in-out infinite;
+  transform-box:fill-box;transform-origin:center}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.leg{animation:swing .4s ease-in-out infinite alternate;
+  transform-box:fill-box;transform-origin:50% 5%}
+.leg.b{animation-direction:alternate-reverse}
+@keyframes swing{from{transform:rotate(-25deg)}to{transform:rotate(25deg)}}
+</style>
+</head>
+<body>
+<h1>兔子快跑</h1>
+<div class="ground"></div>
+<div class="rabbit">
+<svg viewBox="0 0 150 120" width="150">
+  <g class="bob">
+    <rect class="leg" x="42" y="72" width="9" height="34" rx="4.5" fill="#eee" stroke="#ddd"/>
+    <rect class="leg b" x="60" y="72" width="9" height="34" rx="4.5" fill="#f7f7f7" stroke="#ddd"/>
+    <circle cx="35" cy="62" r="9" fill="#fff" stroke="#e5e5e5"/>
+    <ellipse cx="60" cy="66" rx="34" ry="23" fill="#fff" stroke="#e5e5e5" stroke-width="2"/>
+    <rect class="leg" x="80" y="72" width="9" height="34" rx="4.5" fill="#eee" stroke="#ddd"/>
+    <rect class="leg b" x="96" y="72" width="9" height="34" rx="4.5" fill="#f7f7f7" stroke="#ddd"/>
+    <ellipse cx="98" cy="30" rx="7" ry="22" fill="#fff" stroke="#e5e5e5" stroke-width="2"/>
+    <ellipse cx="112" cy="28" rx="7" ry="22" fill="#fff" stroke="#e5e5e5" stroke-width="2"/>
+    <circle cx="108" cy="52" r="18" fill="#fff" stroke="#e5e5e5" stroke-width="2"/>
+    <circle cx="114" cy="49" r="2.5" fill="#333"/>
+    <circle cx="122" cy="57" r="2" fill="#f0a3b1"/>
+  </g>
+</svg>
+</div>
+</body>
+</html>
